@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos Avalie • Seja Diva</title>
+  <script>
+    if (localStorage.getItem('seja-diva-tema') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+  <link rel="icon" type="image/png" href="arquivos/Logo Seja Diva Favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="avaliacao.css">
+</head>
+<body>
+  <a href="index.html" class="marca-fixa" aria-label="Voltar para a vitrine Seja Diva">
+    <img src="arquivos/Logo Seja Diva 2.0.png" alt="Logo Seja Diva" class="marca-fixa-logo">
+    <div class="marca-fixa-texto">
+      <span class="marca-fixa-titulo">Seja Diva</span>
+      <span class="marca-fixa-tagline">MODA FEMININA</span>
+    </div>
+  </a>
+
+  <div class="widget-acessibilidade">
+    <div class="painel-acessibilidade" id="painel-acessibilidade" hidden>
+      <span class="painel-acess-titulo">Acessibilidade</span>
+      <div class="painel-acess-grupo">
+        <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" id="btn-resetar-fonte" aria-label="Tamanho padrão da fonte">A</button>
+        <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+      </div>
+      <button type="button" id="btn-alternar-tema" class="btn-tema-painel" aria-label="Alternar entre modo claro e escuro">
+        <span id="icone-tema">🌙</span>
+        <span id="texto-tema">Modo Escuro</span>
+      </button>
+    </div>
+
+    <button type="button" class="botao-acessibilidade-fixo" id="btn-toggle-acess" aria-expanded="false" aria-controls="painel-acessibilidade" aria-label="Abrir opções de acessibilidade" title="Acessibilidade">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2.2" />
+        <path
+          d="M19 8.5h-5.2c-.6 0-1.2 0-1.8 0s-1.2 0-1.8 0H5c-.6 0-1 .4-1 1s.4 1 1 1h4.5v10.5c0 .6.4 1 1 1s1-.4 1-1v-5h1v5c0 .6.4 1 1 1s1-.4 1-1V10.5H19c.6 0 1-.4 1-1s-.4-1-1-1z" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="pagina-avaliacao">
+    <div class="topo-avaliacao">
+      <a href="index.html" class="link-voltar-vitrine">
+        <svg class="icone-seta-voltar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M11 18l-6-6 6-6"/>
+        </svg>
+        <span>Voltar para a loja</span>
+      </a>
+      <span id="status-login-avaliacao" class="legenda-nota"></span>
+    </div>
+
+    <div class="logo-avaliacao-box">
+      <a href="index.html">
+        <img src="arquivos/Logo Seja Diva 2.0.png" alt="Logo Seja Diva" class="logo-avaliacao">
+      </a>
+    </div>
+
+    <section class="form-avaliacao-card" aria-labelledby="titulo-form-avaliar">
+      <div class="cabecalho-form-avaliar">
+        <h1 id="titulo-form-avaliar">Nos Avalie</h1>
+        <p>Sua opinião é muito importante para a Seja Diva continuar evoluindo com carinho e qualidade.</p>
+      </div>
+
+      <form class="form-avaliacao" id="form-avaliacao">
+        <div class="campo-grupo">
+          <label for="avaliacao-nome">Seu Nome</label>
+          <input type="text" id="avaliacao-nome" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="campo-grupo">
+          <label>Nota da experiência</label>
+          <div class="seletor-estrelas-box">
+            <div class="estrelas-interativas" id="estrelas-interativas" role="radiogroup" aria-label="Escolha de 1 a 5 estrelas">
+              <button type="button" class="btn-estrela ativa" data-valor="1" aria-label="1 estrela">★</button>
+              <button type="button" class="btn-estrela ativa" data-valor="2" aria-label="2 estrelas">★</button>
+              <button type="button" class="btn-estrela ativa" data-valor="3" aria-label="3 estrelas">★</button>
+              <button type="button" class="btn-estrela ativa" data-valor="4" aria-label="4 estrelas">★</button>
+              <button type="button" class="btn-estrela ativa" data-valor="5" aria-label="5 estrelas">★</button>
+            </div>
+            <span class="legenda-nota" id="legenda-nota">Excelente! (5/5)</span>
+          </div>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="avaliacao-comentario">Seu Comentário</label>
+          <textarea id="avaliacao-comentario" rows="4" placeholder="Conte o que achou das peças, do atendimento ou do site..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar-form">Enviar Avaliação</button>
+        <p class="feedback-form" id="feedback-avaliacao" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo rodape-conteudo-basico">
+      <div class="rodape-coluna rodape-marca">
+        <div class="rodape-logo-linha">
+          <img src="arquivos/Logo Seja Diva 2.0.png" alt="Logo Seja Diva" class="rodape-logo-loja">
+          <div>
+            <h3>Seja Diva</h3>
+            <span>MODA FEMININA</span>
+          </div>
+        </div>
+        <p>Moda feminina em São Paulo – SP feita com carinho, memória e preços que cabem no seu bolso.</p>
+      </div>
+
+      <div class="rodape-coluna">
+        <h4>Atendimento</h4>
+        <p>📍 São Paulo – SP</p>
+        <p>💬 Atendimento exclusivo via WhatsApp</p>
+        <div class="rodape-botoes">
+          <a href="https://wa.me/5561993733731?text=Ol%C3%A1%20F%C3%A1tima!%20Vim%20pelo%20site%20da%20Seja%20Diva." target="_blank" rel="noopener" class="btn-rodape-wpp">
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rodape-inferior">
+      <p class="direitos">&copy; 2026 Seja Diva • Todos os direitos reservados</p>
+      <a href="https://www.linkedin.com/in/mathrmoreira/" target="_blank" rel="noopener noreferrer" class="link-autor">
+        <span>Desenvolvido por</span>
+        <img src="arquivos/Logo Meu Site (sem fundo).png" alt="Logo Matheus Rocha Moreira" class="logo-rodape">
+      </a>
+    </div>
+  </footer>
+
+  <script src="avaliacao.js"></script>
+</body>
+</html>
