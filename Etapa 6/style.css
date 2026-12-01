@@ -1858,13 +1858,13 @@ section {
   display: none;
 }
 
-.campo-senha-wrapper input[type="password"] ~ .btn-toggle-senha .icone-olho-aberto,
-.campo-senha-wrapper input[type="text"] ~ .btn-toggle-senha .icone-olho-fechado {
+.campo-senha-wrapper input[type="password"]~.btn-toggle-senha .icone-olho-aberto,
+.campo-senha-wrapper input[type="text"]~.btn-toggle-senha .icone-olho-fechado {
   display: none !important;
 }
 
-.campo-senha-wrapper input[type="password"] ~ .btn-toggle-senha .icone-olho-fechado,
-.campo-senha-wrapper input[type="text"] ~ .btn-toggle-senha .icone-olho-aberto {
+.campo-senha-wrapper input[type="password"]~.btn-toggle-senha .icone-olho-fechado,
+.campo-senha-wrapper input[type="text"]~.btn-toggle-senha .icone-olho-aberto {
   display: block !important;
 }
 
