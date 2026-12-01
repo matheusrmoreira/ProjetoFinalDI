@@ -1,3 +1,5 @@
+const WHATSAPP_LOJA = '5511916684443';
+
 const htmlElement = document.documentElement;
 
 const widgetAcess = document.getElementById('widget-acessibilidade');
@@ -563,7 +565,7 @@ function renderizarCarrinho() {
       })
       .join('\n');
     const texto = `${saudacao}\n\n${resumo}\n\nTotal: R$ ${soma.toFixed(2).replace('.', ',')}`;
-    btnFinalizarWpp.href = `https://wa.me/5561993733731?text=${encodeURIComponent(texto)}`;
+    btnFinalizarWpp.href = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`;
   }
 
   listaEl.querySelectorAll('.btn-remover-item').forEach((btn) => {
@@ -738,7 +740,7 @@ async function carregarPecasDoSupabase() {
             <span class="card-peca-preco">${precoFmt}</span>
             <div class="card-peca-acoes">
               <button type="button" class="btn-add-carrinho" data-nome="${escaparHtml(peca.titulo)}" data-preco="${precoNum}">+ Carrinho</button>
-              <a href="https://wa.me/5561993733731?text=${msgWpp}" target="_blank" rel="noopener" class="btn-whatsapp-peca">
+              <a href="https://wa.me/${WHATSAPP_LOJA}?text=${msgWpp}" target="_blank" rel="noopener" class="btn-whatsapp-peca">
                 Tenho Interesse
               </a>
             </div>
