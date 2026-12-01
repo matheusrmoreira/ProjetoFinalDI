@@ -862,6 +862,8 @@ const btnEditarPerfil = document.getElementById('btn-editar-perfil');
 const btnSairConta = document.getElementById('btn-sair-conta');
 
 // ===== ETAPA 6: CONTROLE ADMIN =====
+const EMAIL_ADMIN_OFICIAL = 'admin@sejadiva.com';
+
 const barraAdminSuperiorEsq = document.getElementById('barra-admin-superior-esq');
 const btnAlternarVisaoAdmin = document.getElementById('btn-alternar-visao-admin');
 const btnAbrirCentralAdmin = document.getElementById('btn-abrir-central-admin');
@@ -880,11 +882,19 @@ const modalCentralAdminOverlay = document.getElementById('modal-central-admin-ov
 
 let visaoAdminAtiva = sessionStorage.getItem('seja-diva-visao-admin') === 'true';
 
+function normalizarIdentificadorAdmin(valor) {
+  const limpo = (valor || '').trim().toLowerCase();
+  if (limpo === 'admin' || limpo === 'sejadiva.adm' || limpo === EMAIL_ADMIN_OFICIAL) {
+    return EMAIL_ADMIN_OFICIAL;
+  }
+  return limpo;
+}
+
 function usuarioEhAdmin(usuario) {
   if (!usuario) return false;
   const emailNorm = (usuario.email || '').trim().toLowerCase();
   const contatoNorm = (usuario.contato || '').trim().toLowerCase();
-  return usuario.role === 'admin' || emailNorm === 'sejadiva.adm' || contatoNorm === 'sejadiva.adm';
+  return usuario.role === 'admin' || emailNorm === EMAIL_ADMIN_OFICIAL || contatoNorm === EMAIL_ADMIN_OFICIAL;
 }
 
 function estaEmVisaoAdmin() {
@@ -1384,8 +1394,11 @@ btnEditarPerfil?.addEventListener('click', (e) => {
   abrirModalLogin('editar');
 });
 
-btnSairConta?.addEventListener('click', (e) => {
+btnSairConta?.addEventListener('click', async (e) => {
   e.stopPropagation();
+  if (typeof db !== 'undefined' && db.auth) {
+    await db.auth.signOut();
+  }
   localStorage.removeItem('sejaDivaUsuario');
   visaoAdminAtiva = false;
   sessionStorage.setItem('seja-diva-visao-admin', 'false');
@@ -1404,34 +1417,54 @@ document.addEventListener('click', (e) => {
 // Login (Entrar por WhatsApp OU E-mail)
 formModalEntrar?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const identificador = document.getElementById('entrar-contato').value.trim();
+  const identificadorDigitado = document.getElementById('entrar-contato').value.trim();
   const senha = document.getElementById('entrar-senha').value;
+  const possivelAdmin = normalizarIdentificadorAdmin(identificadorDigitado);
+
+  if (possivelAdmin === EMAIL_ADMIN_OFICIAL && typeof db !== 'undefined' && db.auth) {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: EMAIL_ADMIN_OFICIAL,
+      password: senha
+    });
+
+    if (error || !data?.user) {
+      if (feedbackEntrar) {
+        feedbackEntrar.textContent = 'E-mail ou senha administrativa incorretos.';
+      }
+      return;
+    }
+
+    const adminUsuario = {
+      id: data.user.id,
+      nome: 'Admin Seja Diva',
+      whatsapp: '',
+      email: EMAIL_ADMIN_OFICIAL,
+      contato: EMAIL_ADMIN_OFICIAL,
+      role: 'admin'
+    };
+
+    localStorage.setItem('sejaDivaUsuario', JSON.stringify(adminUsuario));
+    visaoAdminAtiva = true;
+    sessionStorage.setItem('seja-diva-visao-admin', 'true');
+
+    formModalEntrar.reset();
+    atualizarInterfaceUsuario(true);
+    fecharModalLogin();
+    return;
+  }
 
   const contas = obterContasCadastradas();
-  let contaLocal = contas.find((c) => contaCorrespondeAoIdentificador(c, identificador));
+  let contaLocal = contas.find((c) => contaCorrespondeAoIdentificador(c, identificadorDigitado));
   let contaDb = null;
 
   if (typeof db !== 'undefined') {
     const { data: perfisDb } = await db.from('perfis').select('*');
     if (perfisDb && perfisDb.length > 0) {
-      contaDb = perfisDb.find((c) => contaCorrespondeAoIdentificador(c, identificador));
+      contaDb = perfisDb.find((c) => contaCorrespondeAoIdentificador(c, identificadorDigitado));
     }
   }
 
-  let contaEncontrada = contaDb || contaLocal;
-
-  // Fallback local caso a conta admin ainda não tenha sido criada no banco
-  if (!contaEncontrada && normalizarIdentificador(identificador) === 'sejadiva.adm' && senha === 'sejadiva2026') {
-    contaEncontrada = {
-      id: null,
-      nome: 'Admin Seja Diva',
-      email: 'sejadiva.adm',
-      whatsapp: '',
-      contato: 'sejadiva.adm',
-      senha: 'sejadiva2026',
-      role: 'admin'
-    };
-  }
+  const contaEncontrada = contaDb || contaLocal;
 
   if (!contaEncontrada) {
     if (feedbackEntrar) {
@@ -1454,7 +1487,7 @@ formModalEntrar?.addEventListener('submit', async (e) => {
     email: contaEncontrada.email || '',
     contato: contaEncontrada.whatsapp || contaEncontrada.email || contaEncontrada.contato || '',
     senha: contaEncontrada.senha || senha,
-    role: contaEncontrada.role || (normalizarIdentificador(identificador) === 'sejadiva.adm' ? 'admin' : 'cliente')
+    role: 'cliente'
   };
 
   const idxLocal = contas.findIndex(
@@ -1462,7 +1495,7 @@ formModalEntrar?.addEventListener('submit', async (e) => {
       (contaSincronizada.id && c.id === contaSincronizada.id) ||
       contaCorrespondeAoIdentificador(c, contaSincronizada.email) ||
       contaCorrespondeAoIdentificador(c, contaSincronizada.whatsapp) ||
-      contaCorrespondeAoIdentificador(c, identificador)
+      contaCorrespondeAoIdentificador(c, identificadorDigitado)
   );
   if (idxLocal !== -1) {
     contas[idxLocal] = contaSincronizada;
@@ -1477,13 +1510,8 @@ formModalEntrar?.addEventListener('submit', async (e) => {
     whatsapp: contaSincronizada.whatsapp,
     email: contaSincronizada.email,
     contato: contaSincronizada.contato,
-    role: contaSincronizada.role
+    role: 'cliente'
   }));
-
-  if (usuarioEhAdmin(contaSincronizada)) {
-    visaoAdminAtiva = true;
-    sessionStorage.setItem('seja-diva-visao-admin', 'true');
-  }
 
   formModalEntrar.reset();
   atualizarInterfaceUsuario(true);
