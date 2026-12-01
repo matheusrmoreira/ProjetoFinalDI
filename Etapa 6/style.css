@@ -1788,7 +1788,6 @@ section {
   gap: 14px;
 }
 
-/* ===== ALTERNAR ENTRAR / CRIAR CONTA ===== */
 .rodape-alternar-auth {
   margin-top: 16px;
   padding-top: 14px;
@@ -1821,7 +1820,6 @@ section {
   font-weight: 700;
 }
 
-/* ===== BOTÃO OLHINHO (MOSTRAR / OCULTAR SENHA) ===== */
 .campo-senha-wrapper {
   position: relative;
   display: flex;
@@ -1868,7 +1866,6 @@ section {
   display: block !important;
 }
 
-/* ===== ETAPA 6: SISTEMA ADMIN ===== */
 .barra-admin-superior-esq {
   position: fixed;
   top: 18px;

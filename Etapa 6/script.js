@@ -83,7 +83,6 @@ if (btnToggleMenu && menuNav) {
   });
 }
 
-// ===== FILTROS DE PEÇAS =====
 let categoriaAtiva = 'todas';
 
 function aplicarFiltroPecas() {
@@ -280,7 +279,6 @@ function vincularEventosCarrossel() {
 
 vincularEventosCarrossel();
 
-// ===== CARRINHO (SINCRONIZADO COM SUPABASE + LOCALSTORAGE) =====
 const modalCarrinhoOverlay = document.getElementById('modal-carrinho-overlay');
 const btnAbrirCarrinho = document.getElementById('btn-abrir-carrinho');
 const btnFecharCarrinho = document.getElementById('btn-fechar-carrinho');
@@ -838,7 +836,6 @@ async function carregarVideosDoSupabase() {
 carregarPecasDoSupabase();
 carregarVideosDoSupabase();
 
-// ===== LOGIN E CADASTRO EM MODAL (COM SENHA, WHATSAPP E E-MAIL) =====
 const modalLoginOverlay = document.getElementById('modal-login-overlay');
 const btnAbrirLogin = document.getElementById('btn-abrir-login');
 const btnFecharLogin = document.getElementById('btn-fechar-login');
@@ -863,7 +860,6 @@ const dropdownUsuario = document.getElementById('dropdown-usuario');
 const btnEditarPerfil = document.getElementById('btn-editar-perfil');
 const btnSairConta = document.getElementById('btn-sair-conta');
 
-// ===== ETAPA 6: CONTROLE ADMIN =====
 const EMAIL_ADMIN_OFICIAL = 'admin@sejadiva.com';
 
 const barraAdminSuperiorEsq = document.getElementById('barra-admin-superior-esq');
@@ -1416,7 +1412,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Login (Entrar por WhatsApp OU E-mail)
 formModalEntrar?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const identificadorDigitado = document.getElementById('entrar-contato').value.trim();
@@ -1521,7 +1516,6 @@ formModalEntrar?.addEventListener('submit', async (e) => {
   fecharModalLogin();
 });
 
-// Cadastro (Criar Conta com WhatsApp ou E-mail)
 formModalCadastrar?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const nome = document.getElementById('cadastro-nome').value.trim();
@@ -1615,7 +1609,6 @@ formModalCadastrar?.addEventListener('submit', async (e) => {
   fecharModalLogin();
 });
 
-// Edição (Alterar Dados)
 formModalEditar?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const usuarioAtual = JSON.parse(localStorage.getItem('sejaDivaUsuario'));
@@ -1775,7 +1768,6 @@ formModalEditar?.addEventListener('submit', async (e) => {
 atualizarInterfaceUsuario(false);
 carregarCarrinhoDoSupabase(false);
 
-// ===== MOSTRAR / OCULTAR SENHA =====
 document.querySelectorAll('.btn-toggle-senha').forEach((btn) => {
   btn.addEventListener('click', () => {
     const idAlvo = btn.getAttribute('data-alvo');
@@ -1793,7 +1785,6 @@ document.querySelectorAll('.btn-toggle-senha').forEach((btn) => {
   });
 });
 
-// ===== MÁSCARA AUTOMÁTICA DE TELEFONE / WHATSAPP (10 OU 11 DÍGITOS) =====
 function formatarTelefoneBR(valor) {
   const digitos = (valor || '').replace(/\D/g, '').slice(0, 11);
 
